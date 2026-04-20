@@ -11,10 +11,10 @@ def list_trainees(request):
 
 def add_trainee(request):
     if request.method == "POST":
-        form = TraineeForm(request.POST)
+        form = TraineeForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
-            return redirect("list_trainees")
+            return redirect("trainee_list")
     else:
         form = TraineeForm()
     return render(request, "trainee/add.html", {"form": form})
@@ -28,10 +28,10 @@ def trainee_detail(request, pk):
 def update_trainee(request, pk):
     trainee = get_object_or_404(Trainee, pk=pk)
     if request.method == "POST":
-        form = TraineeForm(request.POST, instance=trainee)
+        form = TraineeForm(request.POST, request.FILES, instance=trainee)
         if form.is_valid():
             form.save()
-            return redirect("list_trainees")
+            return redirect("trainee_list")
     else:
         form = TraineeForm(instance=trainee)
     return render(request, "trainee/update.html", {"form": form, "trainee": trainee})
@@ -41,5 +41,5 @@ def delete_trainee(request, pk):
     trainee = get_object_or_404(Trainee, pk=pk)
     if request.method == "POST":
         trainee.delete()
-        return redirect("list_trainees")
+        return redirect("trainee_list")
     return render(request, "trainee/delete.html", {"trainee": trainee})

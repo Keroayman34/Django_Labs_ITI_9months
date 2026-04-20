@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Trainee App{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'trainee/style.css' %}" />
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="nav-inner">
+        <a href="{% url 'trainee_list' %}">Home</a>
+        <a href="{% url 'add_trainee' %}">Add Trainee</a>
+      </div>
+    </div>
+
+    <div class="page-wrap">
+      <div class="container">{% block content %}{% endblock %}</div>
+    </div>
+  </body>
+</html>

@@ -1,84 +1,11 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Update Trainee</title>
-    <style>
-      body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f8;
-        color: #333;
-      }
-      .navbar {
-        background-color: #2f3e4d;
-        padding: 14px 24px;
-      }
-      .navbar a {
-        color: #fff;
-        text-decoration: none;
-        margin-right: 18px;
-        font-size: 15px;
-      }
-      .container {
-        width: 90%;
-        max-width: 500px;
-        margin: 40px auto;
-        background: #fff;
-        border: 1px solid #d9dee3;
-        border-radius: 8px;
-        padding: 24px;
-      }
-      h2 {
-        margin-top: 0;
-        color: #243447;
-        margin-bottom: 20px;
-      }
-      form p {
-        margin-bottom: 14px;
-      }
-      input,
-      select,
-      textarea {
-        width: 100%;
-        padding: 8px;
-        border: 1px solid #cfd6dd;
-        border-radius: 4px;
-        box-sizing: border-box;
-      }
-      .btn {
-        display: inline-block;
-        padding: 9px 14px;
-        border-radius: 4px;
-        text-decoration: none;
-        font-size: 14px;
-        border: none;
-        cursor: pointer;
-      }
-      .btn-primary {
-        background-color: #2d6da3;
-        color: #fff;
-      }
-      .btn-secondary {
-        background-color: #6c757d;
-        color: #fff;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="navbar">
-      <a href="{% url 'list_trainees' %}">Home</a>
-      <a href="{% url 'add_trainee' %}">Add Trainee</a>
-    </div>
-
-    <div class="container">
-      <h2>Update Trainee</h2>
-      <form method="post">
-        {% csrf_token %} {{ form.as_p }}
-        <button type="submit" class="btn btn-primary">Update</button>
-        <a href="{% url 'list_trainees' %}" class="btn btn-secondary">Cancel</a>
-      </form>
-    </div>
-  </body>
-</html>
+{% extends "trainee/base.html" %} {% block title %}Update Trainee{% endblock %}
+{% block content %}
+<div class="form-container">
+  <h2>Update Trainee</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %} {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="{% url 'trainee_list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}
