@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trainees List</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        color: #333;
+      }
+      .navbar {
+        background-color: #2f3e4d;
+        padding: 14px 24px;
+      }
+      .navbar a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 18px;
+        font-size: 15px;
+      }
+      .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 30px auto;
+        background: #fff;
+        border: 1px solid #d9dee3;
+        border-radius: 8px;
+        padding: 24px;
+      }
+      h2 {
+        margin-top: 0;
+        color: #243447;
+      }
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background-color: #2d6da3;
+        color: #fff;
+      }
+      .btn-edit {
+        background-color: #5d86ad;
+        color: #fff;
+      }
+      .btn-delete {
+        background-color: #b94a48;
+        color: #fff;
+      }
+      .btn-detail {
+        background-color: #6c757d;
+        color: #fff;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #dde3e8;
+        padding: 10px;
+        text-align: left;
+        font-size: 14px;
+      }
+      th {
+        background-color: #eef2f5;
+        color: #2f3e4d;
+      }
+      .actions a {
+        margin-right: 8px;
+      }
+      .empty {
+        padding: 14px;
+        background-color: #f7f9fb;
+        border: 1px solid #dde3e8;
+        border-radius: 4px;
+        color: #56606a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <a href="{% url 'list_trainees' %}">Home</a>
+      <a href="{% url 'add_trainee' %}">Add Trainee</a>
+    </div>
+
+    <div class="container">
+      <div class="top-bar">
+        <h2>Trainees</h2>
+        <a class="btn btn-primary" href="{% url 'add_trainee' %}"
+          >Add Trainee</a
+        >
+      </div>
+
+      {% if trainees %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for trainee in trainees %}
+          <tr>
+            <td>{{ trainee.name }}</td>
+            <td>{{ trainee.age }}</td>
+            <td>{{ trainee.email }}</td>
+            <td>{{ trainee.created_at|date:"Y-m-d H:i" }}</td>
+            <td class="actions">
+              <a
+                class="btn btn-detail"
+                href="{% url 'trainee_detail' trainee.id %}"
+                >View</a
+              >
+              <a
+                class="btn btn-edit"
+                href="{% url 'update_trainee' trainee.id %}"
+                >Edit</a
+              >
+              <a
+                class="btn btn-delete"
+                href="{% url 'delete_trainee' trainee.id %}"
+                >Delete</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">No trainees found. Add your first trainee.</div>
+      {% endif %}
+    </div>
+  </body>
+</html>
