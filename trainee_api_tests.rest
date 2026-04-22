@@ -1,0 +1,44 @@
+@baseUrl = http://127.0.0.1:8001
+@traineeId = 9
+@basicAuth = Basic YXBpdXNlcjphcGkxMjM0NQ==
+
+### GET all trainees (public)
+GET {{baseUrl}}/api/trainees/
+
+### GET trainee by id (public)
+GET {{baseUrl}}/api/trainees/{{traineeId}}/
+
+### POST create trainee (auth required)
+POST {{baseUrl}}/api/trainees/
+Content-Type: application/json
+Authorization: {{basicAuth}}
+
+{
+  "name": "API Trainee",
+  "age": 23,
+  "email": "api_trainee_new@example.com"
+}
+
+### PUT update trainee (auth required)
+PUT {{baseUrl}}/api/trainees/{{traineeId}}/
+Content-Type: application/json
+Authorization: {{basicAuth}}
+
+{
+  "name": "API Trainee Updated",
+  "age": 24,
+  "email": "api_trainee_1_updated@example.com"
+}
+
+### PATCH trainee (auth required)
+PATCH {{baseUrl}}/api/trainees/{{traineeId}}/
+Content-Type: application/json
+Authorization: {{basicAuth}}
+
+{
+  "age": 25
+}
+
+### DELETE trainee (auth required)
+DELETE {{baseUrl}}/api/trainees/{{traineeId}}/
+Authorization: {{basicAuth}}
